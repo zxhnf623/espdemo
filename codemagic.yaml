@@ -10,9 +10,11 @@ workflows:
         script: brew install xcodegen
       - name: generate project
         script: xcodegen generate
+      - name: list targets
+        script: xcodebuild -project ESPDemo.xcodeproj -list
       - name: build
         script: |
-          xcodebuild -project ESPDemo.xcodeproj -scheme ESPDemo \
+          xcodebuild -project ESPDemo.xcodeproj -target ESPDemo \
             -sdk iphoneos -configuration Release \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
             -derivedDataPath build build
