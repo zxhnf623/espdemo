@@ -11,11 +11,11 @@ targets:
     platform: iOS
     sources:
       - path: .
-        excludes:
-          - "*.md"
-          - "*.yml"
-          - "build/**"
-          - "Info.plist"
+        includes:
+          - "**/*.m"
+          - "**/*.mm"
+          - "**/*.c"
+          - "**/*.h"
     settings:
       base:
         INFOPLIST_FILE: Info.plist
